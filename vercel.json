@@ -7,5 +7,20 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
-} 
+  ],
+  "functions": {
+    "api/spotify/sync.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "spotify-sync": {
+      "schedule": "0 * * * *",
+      "function": "api/spotify/sync"
+    }
+  }
+}
