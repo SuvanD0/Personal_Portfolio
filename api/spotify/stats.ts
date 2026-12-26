@@ -20,6 +20,10 @@ async function getAccessToken(): Promise<string> {
     }),
   });
   const data = await response.json();
+  if (!response.ok || !data.access_token) {
+    console.error('Spotify token refresh failed:', response.status, data);
+    throw new Error(`token refresh failed: ${data.error ?? response.status}`);
+  }
   return data.access_token;
 }
 
@@ -49,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({
       topArtists: (artistsData.items ?? []).map((a: any) => ({
         name: a.name,
-        genres: a.genres.slice(0, 2),
+        genres: (a.genres ?? []).slice(0, 2),
         imageUrl: a.images?.[1]?.url ?? a.images?.[0]?.url ?? null,
         url: a.external_urls.spotify,
       })),

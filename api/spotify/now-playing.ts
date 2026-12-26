@@ -47,6 +47,10 @@ async function getAccessToken(): Promise<string> {
   });
 
   const data = await response.json();
+  if (!response.ok || !data.access_token) {
+    console.error('Spotify token refresh failed:', response.status, data);
+    throw new Error(`token refresh failed: ${data.error ?? response.status}`);
+  }
   return data.access_token;
 }
 
